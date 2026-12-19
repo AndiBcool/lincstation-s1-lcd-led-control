@@ -1,0 +1,26 @@
+name: Checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: ShellCheck
+        run: shellcheck --severity=error scripts/*.sh
+      - name: Python syntax
+        run: python3 -m py_compile src/debian-monitor.py scripts/configure.py
+      - name: JSON template
+        run: python3 -m json.tool config/state-template.json > /dev/null
+      - name: systemd units
+        run: |
+          for f in systemd/*.service; do
+            grep -q '^\[Service\]' "$f" || { echo "missing [Service] in $f"; exit 1; }
+          done
+      - name: No vendor binaries or private state
+        run: |
+          ! git ls-files | grep -E '(^|/)(serialtest|monitor|state\.json|hardware-map\.json)$|\.(zip|iso|txz)$'

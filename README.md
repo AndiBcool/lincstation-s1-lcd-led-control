@@ -1,5 +1,7 @@
 # LincStation S1 LCD Display & LED Control for Debian 12 and OpenMediaVault (OMV)
 
+[![Checks](https://github.com/AndiBcool/lincstation-s1-lcd-led-control/actions/workflows/check.yml/badge.svg)](https://github.com/AndiBcool/lincstation-s1-lcd-led-control/actions/workflows/check.yml)
+
 **🌐 Language / Sprache:** **English** | [Deutsch](docs/README.de.md)
 
 **Unofficial community project — not affiliated with LincPlus.**
@@ -121,9 +123,18 @@ Do **not** rerun the installer on a working S1 without reviewing it first. `bash
 ```text
 lincstation-s1-lcd-led-control/
 ├── README.md
+├── LICENSE
 ├── NOTICE.md
+├── SECURITY.md
+├── CONTRIBUTING.md
+├── CODE_OF_CONDUCT.md
 ├── RELEASE_CHECKLIST.md
 ├── .gitignore
+├── .gitattributes
+├── .github/
+│   ├── workflows/check.yml
+│   ├── ISSUE_TEMPLATE/
+│   └── PULL_REQUEST_TEMPLATE.md
 ├── docs/
 │   └── README.de.md
 ├── src/

@@ -1,5 +1,7 @@
 # LincStation S1 – LCD-Display und LED-Steuerung unter Debian 12 und OpenMediaVault (OMV)
 
+[![Checks](https://github.com/AndiBcool/lincstation-s1-lcd-led-control/actions/workflows/check.yml/badge.svg)](https://github.com/AndiBcool/lincstation-s1-lcd-led-control/actions/workflows/check.yml)
+
 **🌐 Sprache / Language:** [English](../README.md) | **Deutsch**
 
 **Inoffizielles Community-Projekt – keine Verbindung zum Hersteller LincPlus.**
@@ -126,6 +128,9 @@ Mit `bash scripts/uninstall.sh` können die installierten Dienste entfernt werde
 - `scripts/configure.py` – Laufwerke und Netzwerk zuordnen
 - `scripts/backup.sh` – lokale Sicherung erstellen
 - `scripts/uninstall.sh` – Dienste entfernen
+- `LICENSE`, `NOTICE.md` – Lizenz (GPL-3.0) und Hinweis zu Herstellerdateien
+- `SECURITY.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md` – Sicherheitsmeldungen und Mitwirkung
+- `.github/` – automatische Prüfungen sowie Vorlagen für Fehlerberichte und Änderungsvorschläge
 
 ## Datenschutz
 
