@@ -1,16 +1,24 @@
 # LincStation S1 LCD Display & LED Control for Debian 12 and OpenMediaVault (OMV)
 
-[![Checks](https://github.com/AndiBcool/lincstation-s1-lcd-led-control/actions/workflows/check.yml/badge.svg)](https://github.com/AndiBcool/lincstation-s1-lcd-led-control/actions/workflows/check.yml)
+[![Checks](https://github.com/AndiBcool/lincstation-s1-lcd-led-control/actions/workflows/check.yml/badge.svg)](https://github.com/AndiBcool/lincstation-s1-lcd-led-control/actions/workflows/check.yml) [![Release](https://img.shields.io/github/v/release/AndiBcool/lincstation-s1-lcd-led-control?include_prereleases&label=release)](https://github.com/AndiBcool/lincstation-s1-lcd-led-control/releases) [![License: GPL-3.0](https://img.shields.io/github/license/AndiBcool/lincstation-s1-lcd-led-control)](LICENSE) ![Tested on](https://img.shields.io/badge/tested%20on-Debian%20%2F%20OpenMediaVault-a80030)
 
-**🌐 Language / Sprache:** **English** | [Deutsch](docs/README.de.md)
+**Switched your LincStation S1 from Unraid to Debian or OpenMediaVault and now the front LCD keeps restarting and the drive LEDs stay dark?** This project brings back the **original LCD pages, drive LEDs and network LED** – using a small Python system monitor and the original display program, without flashing any firmware.
 
-**Unofficial community project — not affiliated with LincPlus.**
+**English** · [Deutsch](docs/README.de.md) · [Install](#installation-on-a-new-lincstation-s1-debian-12--openmediavault) · [Get `serialtest`](#obtain-the-original-vendor-serialtest) · [Releases](https://github.com/AndiBcool/lincstation-s1-lcd-led-control/releases)
 
-Restore the **original LincStation S1 LCD display pages, drive status LEDs and network LED** when running **Debian 12 Linux with OpenMediaVault (OMV)** instead of the vendor-supplied operating system (Unraid).
+| | |
+|---|---|
+| 📟 **Front LCD** | all four original pages: CPU, RAM, network, disks and temperatures |
+| 💡 **Drive & network LEDs** | driven by the original controller, as under Unraid |
+| 🩺 **SMART health** | checked every 5 minutes, without waking sleeping SATA disks |
+| 🔁 **Starts on boot** | two systemd services; survives reboots |
+| 🔒 **Private by design** | your BIOS serial number is read locally and never stored in the repository |
+
+> **Unofficial community project, not affiliated with LincPlus.** **Beta:** works on our S1 with Debian 12 / OpenMediaVault, including after reboot; a fresh installation on a second machine has not been tested yet.
+
+## Why this is needed
 
 On our LincStation S1 NAS, replacing the vendor-supplied Unraid installation with Debian Linux caused the LCD to restart repeatedly while the drive LEDs remained off. This open-source project uses a **Python system monitor** to supply CPU, memory, network, disk and temperature metrics to the original vendor executable `serialtest`, restoring the display and LED functions without flashing display firmware.
-
-> **Beta (`v0.5.0-beta`):** The LCD, disk LEDs and network LED work on our S1, including after reboot. The complete installation process using these scripts has not yet been tested on a second machine.
 
 ## Confirmed working setup — LincStation S1 on Debian / OMV
 

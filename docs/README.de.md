@@ -1,14 +1,24 @@
 # LincStation S1 – LCD-Display und LED-Steuerung unter Debian 12 und OpenMediaVault (OMV)
 
-[![Checks](https://github.com/AndiBcool/lincstation-s1-lcd-led-control/actions/workflows/check.yml/badge.svg)](https://github.com/AndiBcool/lincstation-s1-lcd-led-control/actions/workflows/check.yml)
+[![Checks](https://github.com/AndiBcool/lincstation-s1-lcd-led-control/actions/workflows/check.yml/badge.svg)](https://github.com/AndiBcool/lincstation-s1-lcd-led-control/actions/workflows/check.yml) [![Release](https://img.shields.io/github/v/release/AndiBcool/lincstation-s1-lcd-led-control?include_prereleases&label=release)](https://github.com/AndiBcool/lincstation-s1-lcd-led-control/releases) [![License: GPL-3.0](https://img.shields.io/github/license/AndiBcool/lincstation-s1-lcd-led-control)](../LICENSE) ![Tested on](https://img.shields.io/badge/tested%20on-Debian%20%2F%20OpenMediaVault-a80030)
 
-**🌐 Sprache / Language:** [English](../README.md) | **Deutsch**
+**Die LincStation S1 von Unraid auf Debian oder OpenMediaVault umgestellt, und jetzt startet das Front-LCD ständig neu und die Laufwerks-LEDs bleiben dunkel?** Dieses Projekt holt die **originalen LCD-Seiten, Laufwerks-LEDs und Netzwerk-LED** zurück – mit einem kleinen Python-Systemmonitor und dem originalen Displayprogramm, ohne Firmware zu flashen.
 
-**Inoffizielles Community-Projekt – keine Verbindung zum Hersteller LincPlus.**
+[English](../README.md) · **Deutsch** · [Installation](#installation-auf-einer-neuen-lincstation-s1-mit-debian--omv) · [`serialtest` beziehen](#originaldatei-serialtest-vom-hersteller-beziehen) · [Releases](https://github.com/AndiBcool/lincstation-s1-lcd-led-control/releases)
 
-Dieses Projekt stellt die **originalen LCD-Anzeigen sowie Laufwerks- und Netzwerk-LEDs der LincStation S1 NAS** unter **Debian 12 mit OpenMediaVault (OMV)** wieder her. Nach dem Wechsel vom mitgelieferten Herstellersystem (**Unraid**) auf Debian Linux startete das LCD auf unserem Gerät wiederholt neu und die Laufwerks-LEDs blieben aus. Unser eigener Python-Monitor liefert die Systemdaten an das originale Herstellerprogramm `serialtest` und ermöglicht damit die Anzeige und LED-Steuerung.
+| | |
+|---|---|
+| 📟 **Front-LCD** | alle vier Originalseiten: CPU, RAM, Netzwerk, Laufwerke und Temperaturen |
+| 💡 **Laufwerks- und Netzwerk-LEDs** | über den originalen Controller, wie unter Unraid |
+| 🩺 **SMART-Zustand** | alle 5 Minuten geprüft, ohne schlafende SATA-Platten zu wecken |
+| 🔁 **Startet automatisch** | zwei systemd-Dienste, übersteht Neustarts |
+| 🔒 **Datenschutz** | die BIOS-Seriennummer wird nur lokal gelesen und nie im Repository gespeichert |
 
-> **Beta-Version (`v0.5.0-beta`):** LCD, Laufwerks-LEDs und Netzwerk-LED funktionieren auf unserer S1, auch nach einem Neustart. Die vollständige Neuinstallation mit den bereitgestellten Skripten wurde auf einem zweiten Gerät noch nicht getestet.
+> **Inoffizielles Community-Projekt, keine Verbindung zu LincPlus.** **Beta:** läuft auf unserer S1 mit Debian 12 / OpenMediaVault, auch nach Neustarts; eine Neuinstallation auf einem zweiten Gerät ist noch ungetestet.
+
+## Warum das nötig ist
+
+Nach dem Wechsel vom mitgelieferten Herstellersystem (**Unraid**) auf Debian Linux startete das LCD auf unserem Gerät wiederholt neu und die Laufwerks-LEDs blieben aus. Unser eigener Python-Monitor liefert die Systemdaten an das originale Herstellerprogramm `serialtest` und ermöglicht damit die Anzeige und LED-Steuerung.
 
 ## Erfolgreich getestet: LincStation S1 mit Debian und OpenMediaVault
 
