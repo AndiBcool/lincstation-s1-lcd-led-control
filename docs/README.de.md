@@ -118,6 +118,19 @@ Auf einer bereits funktionierenden S1 den Installer **nicht einfach erneut ausf�
 
 Mit `bash scripts/uninstall.sh` können die installierten Dienste entfernt werden; die Dateien unter `/root/lincstation-test` bleiben als Sicherheitskopie erhalten. Vor einer Deinstallation das Skript prüfen.
 
+### Nur den Monitor aktualisieren
+
+Eine neuere `debian-monitor.py` auf einer laufenden S1 übernehmen (Zuordnung, Vorlage und Dienste bleiben unverändert):
+
+```bash
+sudo bash scripts/backup.sh
+sudo install -m 0644 src/debian-monitor.py /root/lincstation-test/debian-monitor.py
+sudo python3 -m py_compile /root/lincstation-test/debian-monitor.py
+sudo systemctl restart lincstation-monitor.service
+```
+
+Das Display läuft weiter und liest die nächste `state.json`, sobald der Monitor sie schreibt.
+
 ## Projektdateien
 
 - `src/debian-monitor.py` – Python-Monitor der getesteten Einrichtung
@@ -144,6 +157,7 @@ Die veröffentlichte Beispiel-JSON enthält keine echte Seriennummer, sondern `U
 - Das LCD zeigt `FW 30.17`; die Bedeutung als Controller-Firmwarestand ist nicht unabhängig verifiziert. `serialtest -v` meldet `V22.22`.
 - Der Hersteller liefert I²C-Werkzeuge mit. Ob `serialtest` selbst unmittelbar auf I²C angewiesen ist, wurde nicht gesondert nachgewiesen.
 - Die komplette Erstinstallation einschließlich ZIP-/ISO-Extraktion wurde noch nicht auf einem weiteren Gerät getestet.
+- Die SMART-Prüfung alle 5 Minuten weckt schlafende SATA-Festplatten nicht mehr (`smartctl -n standby`). Ob das Auslesen der Temperatur über den Treiber `drivetemp` sie auf der S1 weckt, wurde nicht geprüft.
 - **Ubuntu Server, TrueNAS SCALE und andere Linux-/NAS-Systeme wurden nicht getestet.** Eine Verwendung könnte möglich sein, gegebenenfalls mit Anpassungen; eine Kompatibilität wird nicht zugesichert.
 
 ## Lizenz und Herstellerrechte

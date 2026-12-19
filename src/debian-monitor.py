@@ -15,6 +15,7 @@ TARGET = "/run/lincstation/state.json"
 FAST_INTERVAL = 2
 TEMPERATURE_INTERVAL = 30
 SMART_INTERVAL = 300
+LOG_INTERVAL = 300  # Statuszeile im Journal nur alle 5 Minuten statt alle 2 Sekunden
 
 # Tested fallback; configure.py writes hardware-map.json with detected candidates.
 DISKS = {
@@ -178,9 +179,14 @@ def temperature_for(device, readings):
 
 
 def smart_health(device):
+    cmd = ["smartctl", "-H", device]
+    if device.startswith("/dev/sd"):
+        # Schlafende Festplatten nicht aufwecken: smartctl bricht dann mit
+        # Exitcode 2 ab, und der letzte bekannte Zustand bleibt erhalten.
+        cmd[1:1] = ["-n", "standby"]
     try:
         p = subprocess.run(
-            ["smartctl", "-H", device],
+            cmd,
             capture_output=True,
             text=True,
             timeout=15
@@ -208,8 +214,31 @@ def main():
     data.setdefault("processor", {})
     disks_map = configured_disks()
 
+    # Werte, die sich im Betrieb nicht ändern, nur einmal lesen.
+    # Geräte-Seriennummer lokal aus dem BIOS übernehmen
+    try:
+        with open("/sys/class/dmi/id/product_serial") as f:
+            serial = f.read().strip()
+        if serial and serial.lower() not in (
+            "unknown", "none", "to be filled by o.e.m."
+        ):
+            data.setdefault("deviceInfo", {})["serialNumber"] = serial
+    except OSError:
+        pass
+
+    # CPU-Modell direkt aus Debian lesen
+    try:
+        with open("/proc/cpuinfo") as f:
+            for line in f:
+                if line.startswith("model name"):
+                    data["processor"]["model"] = line.split(":", 1)[1].strip()
+                    break
+    except OSError:
+        pass
+
     last_temperature = float("-inf")
     last_smart = float("-inf")
+    last_log = float("-inf")
 
     print("LincStation Debian-Monitor gestartet", flush=True)
 
@@ -231,29 +260,6 @@ def main():
         data["processor"]["usage"] = cpu_usage(
             before_cpu, after_cpu
         )
-
-        # Geräte-Seriennummer lokal aus dem BIOS übernehmen
-        try:
-            with open("/sys/class/dmi/id/product_serial") as f:
-                serial = f.read().strip()
-            if serial and serial.lower() not in (
-                "unknown", "none", "to be filled by o.e.m."
-            ):
-                data.setdefault("deviceInfo", {})["serialNumber"] = serial
-        except OSError:
-            pass
-
-        # CPU-Modell direkt aus Debian lesen
-        try:
-            with open("/proc/cpuinfo") as f:
-                for line in f:
-                    if line.startswith("model name"):
-                        data["processor"]["model"] = (
-                            line.split(":", 1)[1].strip()
-                        )
-                        break
-        except OSError:
-            pass
 
         # Aktuelle und maximale CPU-Frequenz
         data["processor"].update(cpu_frequency())
@@ -316,16 +322,18 @@ def main():
 
         write_json(data)
 
-        print(
-            "CPU:", data["processor"]["usage"]["total"],
-            "% | RAM:",
-            round(
-                100 * data["memory"]["used"] /
-                max(1, data["memory"]["total"]), 1
-            ),
-            "% | JSON aktualisiert",
-            flush=True
-        )
+        if time.monotonic() - last_log >= LOG_INTERVAL:
+            print(
+                "CPU:", data["processor"]["usage"]["total"],
+                "% | RAM:",
+                round(
+                    100 * data["memory"]["used"] /
+                    max(1, data["memory"]["total"]), 1
+                ),
+                "% | JSON aktualisiert",
+                flush=True
+            )
+            last_log = time.monotonic()
 
         remaining = FAST_INTERVAL - (time.monotonic() - start)
         if remaining > 0:

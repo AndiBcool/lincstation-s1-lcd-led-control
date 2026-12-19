@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Generate proposed mappings without changing the running services."""
 import json
-import os
 import subprocess
 from pathlib import Path
 

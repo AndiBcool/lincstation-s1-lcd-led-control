@@ -23,7 +23,7 @@ if [[ ! -x "$DEST/serialtest" ]]; then echo "Vendor binary is not executable: $D
 command -v smartctl >/dev/null || { echo "Install smartmontools first: apt install smartmontools" >&2; exit 1; }
 command -v python3 >/dev/null || { echo "Python 3 is required" >&2; exit 1; }
 # Debian packages, not the Slackware/Unraid .txz supplied in the recovery ISO.
-if ! dpkg-query -W -f='${Status}' i2c-tools 2>/dev/null | grep -qx 'install ok installed'; then
+if [[ "$(dpkg-query -W -f='${Status}' i2c-tools 2>/dev/null || true)" != 'install ok installed' ]]; then
   echo "Installing required Debian package: i2c-tools"
   apt-get update
   DEBIAN_FRONTEND=noninteractive apt-get install -y i2c-tools
