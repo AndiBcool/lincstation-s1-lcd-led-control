@@ -28,7 +28,7 @@ fake = tempfile.mkdtemp()
 log = Path(fake) / "calls.log"
 script = Path(fake) / "smartctl"
 script.write_text(f"""#!/bin/sh
-echo "$@" >> {log}
+printf '%s\n' "$*" >> {log}
 case "$*" in
   *"-n standby"*/dev/sda) echo "Device is in STANDBY mode, exit(2)"; exit 2 ;;
   */dev/sdb) echo "SMART overall-health self-assessment test result: FAILED!"; exit 8 ;;
