@@ -6,6 +6,11 @@
 
 **English** · [Deutsch](docs/README.de.md) · [Install](#installation-on-a-new-lincstation-s1-debian-12--openmediavault) · [Get `serialtest`](#obtain-the-original-vendor-serialtest) · [Releases](https://github.com/AndiBcool/lincstation-s1-lcd-led-control/releases)
 
+<p align="center">
+  <img src="docs/images/lcd-pages.jpg" alt="LincStation S1 front LCD and status LEDs working on Debian 12 with OpenMediaVault: product info, system status, disk summary and network status" width="820"><br>
+  <sub>The four LCD pages and the status LEDs below them on our S1 with Debian 12 / OpenMediaVault. LAN, SSD1, SSD2, HDD1 and HDD2 are lit; bays HDD3 and HDD4 are empty. Serial number and IP address are pixelated.</sub>
+</p>
+
 | | |
 |---|---|
 | 📟 **Front LCD** | all four original pages: CPU, RAM, network, disks and temperatures |
